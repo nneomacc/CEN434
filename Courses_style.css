@@ -1,0 +1,199 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    font-size: 100%;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif;
+    background: #f8f1e9; /* Soft Sand */
+    color: #3a3a3a;
+    line-height: 1.7;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.page-header {
+    background: linear-gradient(135deg, #502c7d, #895fbc); /* Earthy Blue Gradient */
+    color: #f8f1e9;
+    text-align: center;
+    padding: 3.5rem 0;
+    clip-path: polygon(0 0, 100% 0, 100% 88%, 0 100%);
+    margin-bottom: 3rem;
+    box-shadow: 0 8px 20px rgba(44, 95, 125, .25);
+}
+
+.page-header h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+    letter-spacing: 1.2px;
+    color: #fdf9f5;
+    text-shadow: 0 2px 6px rgba(0,0,0,.2);
+}
+
+.page-header p {
+    font-size: 1.15rem;
+    opacity: .95;
+    font-weight: 400;
+    color: #d6e8f0;
+}
+
+/* ---------- Table Section ---------- */
+.table-section {
+    background: #fff;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(44, 95, 125, .15);
+    margin-bottom: 3rem;
+    border: 1px solid #d6e8f0;
+    margin-left: 50px; /* Indented 50px */
+    border-left: 5px solid #502c7d; /* Earthy Blue accent */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .96rem;
+}
+
+thead {
+    background: #502c7d; /* Earthy Blue */
+    color: #f8f1e9;
+}
+
+thead th {
+    padding: 1.3rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: .85rem;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    color: #d6e8f0;
+}
+
+tbody tr {
+    transition: all .3s ease;
+    border-bottom: 1px solid #e8ddd4;
+}
+
+tbody tr:nth-child(even) {
+    background: #fdf9f5; /* Cream White */
+}
+
+tbody tr:hover {
+    background: #e6f0f7; /* Light blue glow */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(44, 95, 125, .12);
+    border-left: 4px solid #502c7d;
+}
+
+tbody td {
+    padding: 1.1rem;
+    vertical-align: middle;
+}
+
+/* SPEC 1: Course Code & Title → 24pt, Cambria, Earthy Blue */
+tbody td:first-child,
+tbody td:nth-child(2) {
+    font-family: 'Cambria', serif !important;
+    font-size: 24pt !important;
+    color: #502c7d !important; /* Earthy Blue */
+    font-weight: bold;
+}
+
+/* SPEC 2: Lecturer Name → Black, Verdana */
+tbody td:nth-child(3) {
+    font-family: 'Verdana', sans-serif !important;
+    color: #000000 !important;
+    font-weight: normal;
+    font-size: 1rem;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    background: #3a5a40; /* Deep Forest */
+    color: #d6e8f0;
+    text-align: center;
+    padding: 1.8rem 0;
+    font-size: .92rem;
+    font-weight: 500;
+    border-top: 3px solid #502c7d;
+}
+
+/* ---------- Responsive (Mobile Cards) ---------- */
+@media (max-width: 768px) {
+    .page-header h1 { font-size: 2.2rem; }
+    .page-header p { font-size: 1rem; }
+
+    .table-section {
+        margin-left: 15px;
+        border-left: 4px solid #502c7d;
+    }
+
+    table, thead, tbody, th, td, tr {
+        display: block;
+    }
+
+    thead tr {
+        position: absolute;
+        top: -9999px;
+        left: -9999px;
+    }
+
+    tr {
+        margin-bottom: 1.6rem;
+        border: 1px solid #d6e8f0;
+        border-radius: 14px;
+        padding: 1.2rem;
+        background: #fff;
+        box-shadow: 0 4px 12px rgba(44, 95, 125, .1);
+        border-left: 5px solid #502c7d;
+    }
+
+    td {
+        border: none;
+        position: relative;
+        padding-left: 50% !important;
+        text-align: right;
+        font-size: .95rem;
+    }
+
+    td::before {
+        content: attr(data-label);
+        position: absolute;
+        left: 1.2rem;
+        width: 45%;
+        font-weight: 700;
+        color: #502c7d;
+        text-align: left;
+        text-transform: uppercase;
+        font-size: .8rem;
+        letter-spacing: .5px;
+    }
+
+    /* Mobile: Keep specs */
+    td:first-child,
+    td:nth-child(2) {
+        font-family: 'Cambria', serif !important;
+        font-size: 24pt !important;
+        color: #502c7d !important;
+    }
+
+    td:nth-child(3) {
+        font-family: 'Verdana', sans-serif !important;
+        color: #000000 !important;
+    }
+}
